@@ -31,3 +31,20 @@ loop [
     [.parallel]
     [.parallel:2 .keep]
 ] => progressiveWithOptions
+; dictionaries: one step per key-value pair - or, with a single
+; param, per key & per value (just like `loop` itself)
+dict: #[alpha: 1 beta: 2 gamma: 3 delta: 4 epsilon: 5]
+
+print [color #magenta " > Progressive / dictionary, [k v]" "\n"]
+progressive\loop.keep dict [k v][
+    processing k
+    pause 100
+]
+print ""
+
+print [color #magenta " > Progressive / dictionary, 'x" "\n"]
+progressive\loop.keep dict 'x [
+    processing x
+    pause 50
+]
+print ""
