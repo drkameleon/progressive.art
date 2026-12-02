@@ -71,7 +71,7 @@ define :progressive [
     ; Private methods
     ;---------------------------
 
-    executeIterator: method [iter :literal, opts :dictionary][
+    executeIterator: method [iter :literal, prm, opts :dictionary][
         par: (key? opts 'parallel)? -> opts\parallel -> null
         if and? [not? null? par][and? [block? prm][1 < size prm]] ->
             throw "progressive: `.parallel` requires a single literal param (e.g. `'x`)"
@@ -96,22 +96,22 @@ define :progressive [
 
     loop: method [coll, prm, blk][
         opts: attrs
-        do \executeIterator 'loop opts
+        do \executeIterator 'loop prm opts
     ]
 
     map: method [coll, prm, blk][
         opts: attrs
-        do \executeIterator 'map opts
+        do \executeIterator 'map prm opts
     ]
     
     select: method [coll, prm, blk][
         opts: attrs
-        do \executeIterator 'select opts
+        do \executeIterator 'select prm opts
     ]
 
     filter: method [coll, prm, blk][
         opts: attrs
-        do \executeIterator 'filter opts
+        do \executeIterator 'filter prm opts
     ]
 ]
 
