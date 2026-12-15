@@ -197,7 +197,7 @@ define :progressbar [
     ]
 
     percentage: method [][
-        pad.left (to :string .format:".1f" 100 * \progress) ++ "%" \percentageSize
+        pad (to :string .format:".1f" 100 * \progress) ++ "%" \percentageSize
     ]
 
     detailLine: method [][
@@ -221,13 +221,13 @@ define :progressbar [
                 \animation
                 \label
                 \colored \detailColor dtlText
-                pad.left \timeLeft \width - sum @[2 + size \label, size dtlText, \animationSize, 8]
+                pad \timeLeft \width - sum @[2 + size \label, size dtlText, \animationSize, 8]
                 \colored \percentColor \percentage
             ]
             -> \neat [
                 \space \animationSize + 1 + (size \label) + size \barBefore
                 \colored \detailColor dtlText
-                pad.left \timeLeft \width - sum @[2 + size \label, size dtlText, \animationSize, \percentageSize + 1, size \barBefore, size \barAfter, 2]
+                pad \timeLeft \width - sum @[2 + size \label, size dtlText, \animationSize, \percentageSize + 1, size \barBefore, size \barAfter, 2]
                 \space 1 + \percentageSize + size \barAfter
             ]
     ]
@@ -284,7 +284,7 @@ define :progressbar [
                     1
                 ]) ++
                 (\colored \detailColor \message) ++
-                (\colored \detailColor pad.left \timeTaken \barSize - size \message) ++
+                (\colored \detailColor pad \timeTaken \barSize - size \message) ++
                 "\n"
             ) 
             -> ""
