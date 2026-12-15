@@ -24,7 +24,7 @@ define :progressive [
         if and? [block? prm][1 < prmSize: <= size prm] ->
             'maxLim / prmSize
 
-        \progressbar: to :progressbar @[maxLim opts]!
+        \progressbar: to :progressbar [maxLim opts]!
     ]
 
     internalFunctions: [
@@ -91,7 +91,7 @@ define :progressive [
     ; into any subsequent function call
 
     new: method [maximumValue :integer][
-        to :progressbar @[maximumValue attrs]
+        to :progressbar [maximumValue attrs]
     ]
 
     loop: method [coll, prm, blk][
